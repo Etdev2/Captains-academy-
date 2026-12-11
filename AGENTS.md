@@ -2,23 +2,24 @@
 
 A sea-time log, Coast Guard license prep, navigation-light flashcards and a ship simulator for people working toward a U.S. Coast Guard captain's license. It is a standalone product with its own Supabase project, and it shares nothing with Fish Log Book.
 
-This repository is a Sweet Potato project. It follows the rules in Sweet Potato's [AGENTS.md](https://github.com/Etdev2/sweet-potato/blob/main/AGENTS.md) and [agent environment contract](https://github.com/Etdev2/sweet-potato/blob/main/docs/agent-environment.md). This file adds the project's own rules. Where the two disagree, the stricter rule wins.
+This repository connects to [Synergy](https://github.com/Etdev2/synergy) (private home repository). Synergy owns shared team rules (`AGENTS.md`), model routing (synced to `.synergy/routing.md`), house rules (synced to `.synergy/house-rules.md`), language lanes (synced to `.synergy/strict-lanes.md`), the 5 core roles, and pinned skills synced via `scripts/sync.sh`. New teammates should start with [TOUR.md](TOUR.md). This file adds the project's own rules. Where the two disagree, the stricter rule wins.
 
 ## Registration
 
 | Field | Value |
 | --- | --- |
-| Registry entry | `projects.json` in Sweet Potato, name `Captain's Academy`, added by the pull request that moves the academy to stage 1 |
-| Trust stage | `stage-1-supervised`: one ticket at a time while Et watches each transition. Codex reviews; the coordinator merges under the merge-authority rule below |
-| Language lane | `typescript-web` for the web app. The Unity simulator has no lane yet and needs a Sweet Potato ADR before simulator work starts |
+| Registry entry | `projects.json` in `Etdev2/synergy`, name `Captain's Academy` (`ocean-tech-and-academy` / `flying-fish`) |
+| Trust stage | `stage-1-supervised`: one ticket at a time while Et watches each transition. Cross-family review (`gpt-6.1-sol` medium for Neon/Opus builds; never `gpt-6.2-sol`) runs before merge |
+| Language lane | `typescript-web` for the web app. The Unity simulator has no lane yet and needs an ADR before simulator work starts |
 | Verification command | `bash scripts/verify.sh`. The project-local verification skill is `.claude/skills/verify-captains-academy/` |
-| Required checks | `verify` and `proof`, the GitHub Actions jobs in `.github/workflows/`. Branch protection is not available on the current GitHub plan, so they do not block a merge by themselves: the coordinator (or Et) merges only when both are green on the head commit |
-| Merge authority | The coordinator (Sweet Potato, GitHub `sweet-potato-coordinator[bot]`) merges a pull request once Codex has reviewed its exact current head SHA with no unresolved P0/P1 findings, all checks are green, and the pull request is mergeable and not a draft. It squash-merges pinned to that head SHA, then posts a merge handoff naming the SHA. The coordinator never approves a review. Et keeps override and may still merge himself |
+| Required checks | `verify` and `proof`, the GitHub Actions jobs in `.github/workflows/`. Merge only when both are green on the head commit |
+| Merge authority | Et (`@Etdev2`) |
 
 ## Before work
 
-- Clock in on a time card in `agent-resources/timecards/`. See `agent-resources/README.md`.
-- Read `docs/team/HOUSE-RULES.md`. Before choosing or spawning a role, read `docs/team/AI-OPERATING-SYSTEM.md`.
+- Read [TOUR.md](TOUR.md) if you are new to this repo.
+- No time cards or worklogs are required. GitHub issue assignment and pull request history are the only record.
+- Read `.synergy/house-rules.md` and `.synergy/routing.md`.
 - Read `docs/product/DECISIONS.md`. Build only on settled decisions, never on parked ones.
 - Before game work, look at `docs/prototypes/`: mockups, playable prototypes, wireframes and handoffs for the arcade game. They are design input, not decisions.
 - Use the vocabulary in `GLOSSARY.md` and the decisions in `docs/adr/` once they exist. See `docs/agents/domain.md`.
@@ -45,11 +46,11 @@ Proposed, awaiting Et: checking in or out of a sea-time entry takes under 10 sec
 
 ## Team
 
-Roles live in `.claude/agents/` (Claude) and `.codex/agents/` (Codex). Both adapt the same named roles listed in `docs/team/README.md`, including the academy's own `uscg-regs` specialist. Use the cheapest adequate role and spawn only bounded work.
+Core roles (`architect`, `builder`, `reviewer`, `tester`, `ux-ui`) and shared docs (`.synergy/`) are synced from `Etdev2/synergy` via `scripts/sync.sh` into `.claude/agents/` and `.codex/agents/`. The academy's own `uscg-regs` specialist stays owned by this repository. Use the cheapest adequate role and spawn only bounded work.
 
 ## Skills
 
-`.claude/skills/` holds the skills pinned in Sweet Potato's `skills/registry.json`, copied under [ADR 0009](https://github.com/Etdev2/sweet-potato/blob/main/docs/adr/0009-copy-pinned-skills-into-a-project-template.md). Do not edit them here. To update them, move the pin in Sweet Potato and copy the folder again.
+`.claude/skills/` holds the skills pinned in Synergy's `skills/registry.json`, synced via `scripts/sync.sh`. Do not edit Synergy-managed copies here; update them in `Etdev2/synergy` and sync.
 
 The one exception is `verify-captains-academy/`, the project's own verification skill. It belongs to this repository and changes with the game: update its feature map in the same pull request as a change to what a player can do, and keep it honest with `/maintain-verification-skill`. Use it to drive the real build and capture proof before claiming a game change works.
 
@@ -58,4 +59,4 @@ The one exception is `verify-captains-academy/`, the project's own verification 
 
 ## Proof
 
-Every implementation pull request commits a proof bundle from `scripts/write-proof.sh`, and CI runs `scripts/check-proof.sh` on it. See Sweet Potato's [ADR 0005](https://github.com/Etdev2/sweet-potato/blob/main/docs/adr/0005-commit-a-proof-bundle-with-every-pull-request.md).
+Every code pull request commits a proof bundle from `scripts/write-proof.sh`, and CI runs `scripts/check-proof.sh` on it (Synergy [ADR 0005](https://github.com/Etdev2/synergy/blob/main/docs/adr/0005-commit-a-proof-bundle-with-every-pull-request.md)).
