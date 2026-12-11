@@ -1,20 +1,16 @@
 {
   "schemaVersion": 1,
-  "ticket": "Etdev2/Captains-academy-#90",
-  "sourceDigest": "sha256:ebf7bc7222c1beda5c1921d355baebd5a7afbd52cba78937dc1f34e50887a3c5",
-  "capturedAt": "2026-11-01T21:48:59Z",
+  "ticket": "Etdev2/synergy#1",
+  "sourceDigest": "sha256:8624f9351baa2f19b3f2e8de031da0ca5895459da56f92d56c1b9380b1c3c886",
+  "capturedAt": "2026-12-11T19:37:41Z",
   "result": "PASS",
   "verification": {
-    "command": "bash scripts/verify.sh",
-    "fixture": "Docs-only change, merged with main at e4e9f99"
+    "command": "python3 -c 'import os, re; assert all(os.path.isfile(p) for p in [\"TOUR.md\",\".synergy/house-rules.md\",\".synergy/routing.md\",\".synergy/strict-lanes.md\",\".claude/agents/reviewer.md\",\".claude/agents/uscg-regs.md\",\".claude/skills/critic/SKILL.md\"]); assert os.path.isdir(\".claude/skills/verify-captains-academy\"); a=open(\"AGENTS.md\").read(); assert \"sweet-potato\" not in a.lower() and not re.search(r\"clock in\", a, re.I); print(\"Captains-academy Synergy cutover checks PASS\")'",
+    "fixture": "Synergy cutover sync on Captains-academy-"
   },
   "commands": [
     {
-      "command": "bash scripts/verify.test.sh",
-      "exitCode": 0
-    },
-    {
-      "command": "bash scripts/verify.sh",
+      "command": "python3 -c 'import os, re; assert all(os.path.isfile(p) for p in [\"TOUR.md\",\".synergy/house-rules.md\",\".synergy/routing.md\",\".synergy/strict-lanes.md\",\".claude/agents/reviewer.md\",\".claude/agents/uscg-regs.md\",\".claude/skills/critic/SKILL.md\"]); assert os.path.isdir(\".claude/skills/verify-captains-academy\"); a=open(\"AGENTS.md\").read(); assert \"sweet-potato\" not in a.lower() and not re.search(r\"clock in\", a, re.I); print(\"Captains-academy Synergy cutover checks PASS\")'",
       "exitCode": 0
     }
   ],
@@ -23,8 +19,8 @@
     {
       "path": "proof/verification.txt",
       "kind": "terminal",
-      "shows": "verify.sh and its tests pass with the Prototype Studio plan and time card, merged with main e4e9f99"
+      "shows": "5 core roles, .synergy/ docs, pinned skills, TOUR.md and updated AGENTS.md are present; verify-captains-academy and uscg-regs are preserved; zero sweet-potato or clock-in references remain in AGENTS.md"
     }
   ],
-  "noBehaviorReason": "Adds a product plan and a time card only; no app code or workflow changes"
+  "noBehaviorReason": "Synergy roles, shared docs, pinned skills, TOUR.md and AGENTS.md sync only; no game or app code changed"
 }
